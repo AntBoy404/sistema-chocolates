@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produtos — Chocolates</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="emoji">🍫</span>
+      <h1>Chocolates</h1>
+      <span>Gestão de Estoque</span>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="nav-label">Menu</p>
+      <a href="index.html" class="nav-link">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="produtos.html" class="nav-link active">
+        <span class="icon">🧾</span> Produtos
+      </a>
+      <a href="compras.html" class="nav-link">
+        <span class="icon">🛒</span> Compras
+      </a>
+      <a href="vendas.html" class="nav-link">
+        <span class="icon">💰</span> Vendas
+      </a>
+    </nav>
+    <div class="sidebar-footer">© 2025 · Sistema de Chocolates</div>
+  </aside>
+
+  <!-- ── Conteúdo ── -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Produtos</div>
+        <div class="topbar-sub">Cadastre e controle seus produtos</div>
+      </div>
+      <span class="topbar-badge">🧾 Gerenciar</span>
+    </header>
+
+    <div class="page-content">
+
+      <div class="form-card">
+        <h2>➕ Novo Produto</h2>
+        <form id="form-produto">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nome">Nome do Produto</label>
+              <input type="text" id="nome" placeholder="Ex: Chocolate ao Leite" required />
+            </div>
+            <div class="form-group">
+              <label for="preco_compra">Preço de Compra (R$)</label>
+              <input type="number" id="preco_compra" placeholder="Ex: 4.50" step="0.01" min="0.01" required />
+            </div>
+            <div class="form-group">
+              <label for="preco_venda">Preço de Venda (R$)</label>
+              <input type="number" id="preco_venda" placeholder="Ex: 8.90" step="0.01" min="0.01" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-salvar">✅ Salvar Produto</button>
+            <button type="button" class="btn btn-secondary" id="btn-cancelar">↩️ Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-toolbar">
+          <span class="section-title">📋 Estoque de Produtos</span>
+          <input type="text" id="search" class="search-input" placeholder="🔍 Buscar por nome…" />
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Produto</th>
+              <th>Estoque</th>
+              <th>Compra</th>
+              <th>Venda</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-produtos">
+            <tr>
+              <td colspan="6">
+                <div class="empty-state">
+                  <div class="icon">⏳</div>
+                  <p>Carregando produtos…</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/produtos.js"></script>
+</body>
+</html>

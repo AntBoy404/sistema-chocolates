@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compras — Chocolates</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="emoji">🍫</span>
+      <h1>Chocolates</h1>
+      <span>Gestão de Estoque</span>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="nav-label">Menu</p>
+      <a href="index.html" class="nav-link">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="produtos.html" class="nav-link">
+        <span class="icon">🧾</span> Produtos
+      </a>
+      <a href="compras.html" class="nav-link active">
+        <span class="icon">🛒</span> Compras
+      </a>
+      <a href="vendas.html" class="nav-link">
+        <span class="icon">💰</span> Vendas
+      </a>
+    </nav>
+    <div class="sidebar-footer">© 2025 · Sistema de Chocolates</div>
+  </aside>
+
+  <!-- ── Conteúdo ── -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Compras</div>
+        <div class="topbar-sub">Registre e gerencie suas compras de chocolate</div>
+      </div>
+      <span class="topbar-badge">🛒 Cadastro</span>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Formulário de cadastro -->
+      <div class="form-card">
+        <h2>➕ Nova Compra</h2>
+        <form id="form-compra">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="produto_id">Produto</label>
+              <select id="produto_id" required>
+                <option value="">Selecione um produto</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantidade">Quantidade</label>
+              <input type="number" id="quantidade" placeholder="Ex: 100" min="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="data">Data</label>
+              <input type="date" id="data" required />
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btn-salvar">✅ Salvar Compra</button>
+            <button type="button" class="btn btn-secondary" id="btn-cancelar">↩️ Limpar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tabela de compras -->
+      <div class="table-wrapper">
+        <div class="table-toolbar">
+          <span class="section-title">📋 Registros de Compras</span>
+          <input
+            type="text"
+            id="search"
+            class="search-input"
+              placeholder="🔍 Buscar por produto…"
+            />
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Produto</th>
+                <th>Qtd.</th>
+                <th>Vlr. Unit.</th>
+                <th>Data</th>
+                <th>Total</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-compras">
+              <tr>
+                <td colspan="7">
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Modal de Edição ── -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>✏️ Editar Compra</h3>
+        <button class="modal-close" id="btn-modal-fechar" onclick="fecharModal()">✕</button>
+      </div>
+      <form id="form-modal">
+        <div class="form-grid">
+
+              <div class="form-group">
+            <label for="m-produto_id">Produto</label>
+            <select id="m-produto_id" required>
+              <option value="">Selecione um produto</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="m-quantidade">Quantidade</label>
+            <input type="number" id="m-quantidade" min="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="m-data">Data</label>
+            <input type="date" id="m-data" required />
+          </div>
+
+        </div>
+
+        <div class="form-actions" style="margin-top:8px;">
+          <button type="submit" class="btn btn-primary" id="btn-modal-salvar">✅ Salvar Alterações</button>
+          <button type="button" class="btn btn-secondary" id="btn-modal-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/compras.js"></script>
+
+  <script>
+    // Define a data de hoje como padrão ao carregar a página
+    document.getElementById("data").value = new Date().toISOString().split("T")[0];
+  </script>
+</body>
+</html>

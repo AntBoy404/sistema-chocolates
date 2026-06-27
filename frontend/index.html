@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Chocolates</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <span class="emoji">🍫</span>
+      <h1>Chocolates</h1>
+      <span>Gestão de Estoque</span>
+    </div>
+    <nav class="sidebar-nav">
+      <p class="nav-label">Menu</p>
+      <a href="index.html" class="nav-link active">
+        <span class="icon">📊</span> Dashboard
+      </a>
+      <a href="produtos.html" class="nav-link">
+        <span class="icon">🧾</span> Produtos
+      </a>
+      <a href="compras.html" class="nav-link">
+        <span class="icon">🛒</span> Compras
+      </a>
+      <a href="vendas.html" class="nav-link">
+        <span class="icon">💰</span> Vendas
+      </a>
+    </nav>
+    <div class="sidebar-footer">© 2025 · Sistema de Chocolates</div>
+  </aside>
+
+  <!-- ── Conteúdo ── -->
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">Dashboard</div>
+        <div class="topbar-sub">Resumo geral do negócio</div>
+      </div>
+      <span class="topbar-badge">🍫 Visão Geral</span>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Cards de resumo -->
+      <div class="cards-grid">
+
+        <div class="card">
+          <span class="card-icon">🛒</span>
+          <div class="card-label">Total de Compras</div>
+          <div class="card-value neutro" id="total-compras">—</div>
+          <div class="card-sub">registros no sistema</div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">💰</span>
+          <div class="card-label">Total de Vendas</div>
+          <div class="card-value neutro" id="total-vendas">—</div>
+          <div class="card-sub">registros no sistema</div>
+        </div>
+
+        <div class="card">
+        <span class="card-icon">🍫</span>
+        <div class="card-label">Total de Produtos</div>
+        <div class="card-value neutro" id="total-produtos">—</div>
+        <div class="card-sub">itens cadastrados</div>
+      </div>
+
+      <div class="card">
+          <div class="card-label">Valor Total Comprado</div>
+          <div class="card-value" id="valor-comprado">—</div>
+          <div class="card-sub">custo total de aquisição</div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">🏷️</span>
+          <div class="card-label">Valor Total Vendido</div>
+          <div class="card-value" id="valor-vendido">—</div>
+          <div class="card-sub">receita total gerada</div>
+        </div>
+
+        <div class="card">
+          <span class="card-icon">📈</span>
+          <div class="card-label">Lucro Estimado</div>
+          <div class="card-value" id="lucro">—</div>
+          <div class="card-sub">vendas − compras</div>
+        </div>
+
+      </div>
+
+      <!-- Recentes -->
+      <div class="section-header">
+        <h2 class="section-title">Registros Recentes</h2>
+      </div>
+
+      <div class="recentes-grid">
+
+        <div class="recentes-card">
+          <div class="recentes-card-header">🛒 Últimas Compras</div>
+          <div class="recentes-list" id="recentes-compras">
+            <div class="recentes-empty">Carregando…</div>
+          </div>
+        </div>
+
+        <div class="recentes-card">
+          <div class="recentes-card-header">💰 Últimas Vendas</div>
+          <div class="recentes-list" id="recentes-vendas">
+            <div class="recentes-empty">Carregando…</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
